@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1a2b52;
+}
+
+#telaInicial {
+    background-color: #0F172A;
+    border: #0F172A solid 2px;
+    border-radius: 15px;
+    width: 350px;
+    height: 450px;
+}
+
+#iconeTitulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50%;
+    flex-direction: column;
+}
+
+#iconeTitulo img {
+    height: 100px;
+    width: 100px;
+}
+
+/* tela final */
+#telaFinal {
+    background-color: #0F172A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: #0F172A solid 2px;
+    border-radius: 15px;
+    width: 350px;
+    height: 450px;
+}
+
+#iconeTelaFina{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50%;
+    flex-direction: column;
+}
+
+#iconeTitulo img {
+    height: 100px;
+    width: 100px;
+}
+
+#TituloPokemon {
+    color: #FBBF2B;
+    margin-top: 25px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+}
+
+#jogoMemoria {
+    margin-top: 25px;
+    color: #737C8C;
+    font-size: 20px;
+}
+
+h3 {
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    bottom: 10px;
+}
+
+#cssFormulario {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: auto;
+    margin-top: 45px;
+}
+
+#formulario {
+    min-width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: auto;
+}
+
+#formulario label {
+    color: #4d5a72;
+}
+
+#formulario input {
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid #334155;
+    background: #1E293B;
+    color: white;
+    padding: 10px;
+}
+
+#botaoIniciar {
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #10B981;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+#botaoReiniciar {
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #10B981;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 7px;
+    width: 200px;
+    margin-top: 30px;
+}
+
+
+#telaJogo {
+    background-color: #0F172A;
+    width: 1200px;
+    min-height: 600px;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+#topoJogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 15px;
+
+    background-color: #1E293B;
+    border-radius: 10px;
+}
+
+.resultado-api {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+#nomeJogador {
+    color: #4ADE80;
+    font-weight: bold;
+    user-select: none;
+}
+
+#cronometro {
+    color: #FBBF24;
+    font-weight: bold;
+    user-select: none;
+}
+
+#pares {
+    color: #93C5FD;
+    font-weight: bold;
+    user-select: none;
+}
+
+#cartas {
+    display: grid;
+    grid-template-columns: repeat(5, 100px);
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    background-color: #1e293b;
+    border: 2px solid #5b12d5;
+    border-radius: 0.75rem;
+    color: white;
+    text-align: center;
+    min-width: 110px;
+    max-width: 150px;
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    perspective: 1000px; cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.1);
+    transition: transform 0.15s ease-in-out;
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    user-select: none;
+}
+
+.card-virada {
+    background-image: url('https://www.freeiconspng.com/thumbs/pokeball-png/pokeball-pokemon-ball-png-images-4.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.card-virada img,  
+.card-virada h3 {
+    visibility: hidden;
+}
+
+
+
+
+
+.hidden { display: none !important; }
+.card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; }
+.card.card-virada .card-inner { transform: rotateY(180deg); }
+
+
+/* Estrutura CSS obrigatória para o flip 3D */
+.card.card-virada .card-inner { transform: rotateY(180deg); }
+.card-frente, .card-verso { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
+.card-frente { transform: rotateY(180deg); }
+.card.card-acertada { pointer-events: none; opacity: 0.8; border-color: var(--emerald-600); }
+
+#iconeTelaFinal img {
+    width: 100px;
+    height: 100px;
+}
