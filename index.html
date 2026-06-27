@@ -1,67 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Pokémon Memory Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div id="telaInicial">
+    <div id="tela-inicial">
         <div id="iconeTitulo">
-            <img src="https://cdn-icons-png.flaticon.com/512/743/743977.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/512/743/743977.png" alt="Pokeball">
             <h2 id="TituloPokemon">POKÉMON</h2>
-            <h2 id="jogoMemoria">Jogo da Memoria</h2>
+            <h2 id="jogoMemoria">Jogo da Memória</h2>
         </div>
 
         <div id="formulario">
-            <form id="cssFormulario" action="#" method="post">
+            <form id="cssFormulario" onsubmit="";>
                 <label for="nome">Seu nome:</label>
-
                 <input type="text" id="nome" placeholder="ex: Ezequiel Josenil" required>
-                <button id="botaoIniciar" type="button">
-                    Iniciar Jogo
-                </button>
+                <button id="botaoIniciar" type="submit">Iniciar Jogo</button>
             </form>
-
         </div>
-
-
-
     </div>
 
-    <!-- Tela do jogo -->
     <div id="telaJogo" class="hidden">
-        <div id="topoJogo" class="hidden">
-            <div id="nomeJogador">
-            </div>
-
-            <div id="cronometro">
-                00:00
-            </div>
-
-            <div id="pares">
-                0 / 10 Pares
-            </div>
+        <div id="hud" class="hidden">
+            <div id="hud-nome"></div>
+            <div id="hud-timer">00:00</div>
+            <div id="hud-pares">0 / 10 Pares</div>
         </div>
-
-        <div id="cartas" class="resultado-api" ></div>
+        <div id="cartas" class="resultado-api"></div>
     </div>
 
-    <!-- tela final -->
-    <div id="telaFinal" class="hidden">
+    <div id="tela-final" class="hidden">
         <div id="iconeTelaFinal">
-            <img src="https://cdn-icons-png.flaticon.com/256/13584/13584430.png" alt="" id="">
+            <img src="https://cdn-icons-png.flaticon.com/256/13584/13584430.png" alt="Troféu">
         </div>
-        <h2 id="TituloPokemon">Você Venceu!</h2>
-        <form action="">
-            <button type="button" id="botaoReiniciar" onclick=reiniciarJogo()>Reiniciar Jogo</button>
-        </form>
+        <h2 id="TituloPokemonFinal">Você Venceu!</h2>
         <p id="pontuacao"></p>
+        <p id="tempo_final"></p>
+        <div id="leaderboard">
+            
+        </div>
+        <button type="button" id="botaoReiniciar">Reiniciar Jogo</button>
     </div>
-    <script src="script.js"></script>
-</body>
 
+    <script type="module" src="script.js"></script>
+</body>
 </html>
