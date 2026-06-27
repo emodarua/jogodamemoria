@@ -8,11 +8,12 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     background-color: #1a2b52;
+    font-family: 'Montserrat', sans-serif;
 }
 
-#telaInicial {
+#tela-inicial {
     background-color: #0F172A;
     border: #0F172A solid 2px;
     border-radius: 15px;
@@ -33,8 +34,7 @@ body {
     width: 100px;
 }
 
-/* tela final */
-#telaFinal {
+#tela-final {
     background-color: #0F172A;
     display: flex;
     justify-content: center;
@@ -44,38 +44,44 @@ body {
     border-radius: 15px;
     width: 350px;
     height: 450px;
+    padding: 20px;
 }
 
-#iconeTelaFina{
+#iconeTelaFinal {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 50%;
-    flex-direction: column;
+    margin-bottom: 10px;
 }
 
-#iconeTitulo img {
-    height: 100px;
+#iconeTelaFinal img {
     width: 100px;
+    height: 100px;
 }
 
-#TituloPokemon {
+#TituloPokemon, #TituloPokemonFinal {
     color: #FBBF2B;
-    margin-top: 25px;
-    font-family: 'Montserrat', sans-serif;
+    margin-top: 15px;
     font-weight: 800;
 }
 
 #jogoMemoria {
-    margin-top: 25px;
+    margin-top: 15px;
     color: #737C8C;
     font-size: 20px;
 }
 
+#pontuacao {
+    color: #4ADE80;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
 h3 {
-    font-family: 'Montserrat', sans-serif;
     position: relative;
-    bottom: 10px;
+    font-size: 16px;
+    margin-bottom: 5px;
 }
 
 #cssFormulario {
@@ -108,7 +114,7 @@ h3 {
     padding: 10px;
 }
 
-#botaoIniciar {
+#botaoIniciar, #botaoReiniciar {
     height: 50px;
     border: none;
     border-radius: 8px;
@@ -117,132 +123,125 @@ h3 {
     font-size: 20px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 7px;
+    transition: background 0.2s;
+}
+
+#botaoIniciar:hover, #botaoReiniciar:hover {
+    background: #059669;
 }
 
 #botaoReiniciar {
-    height: 50px;
-    border: none;
-    border-radius: 8px;
-    background: #10B981;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 7px;
     width: 200px;
-    margin-top: 30px;
+    margin-top: 25px;
 }
 
-
-#telaJogo {
+#telaJogo{
     background-color: #0F172A;
-    width: 1200px;
-    min-height: 600px;
+    width: 90%;
+    max-width: 1000px;
+    min-height: 500px;
     border-radius: 15px;
     padding: 20px;
 }
 
-#topoJogo {
+#hud {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     width: 100%;
     padding: 15px;
-
     background-color: #1E293B;
     border-radius: 10px;
 }
 
+#hud-nome { color: #4ADE80; font-weight: bold; user-select: none; }
+#hud-timer { color: #FBBF24; font-weight: bold; user-select: none; }
+#hud-pares { color: #93C5FD; font-weight: bold; user-select: none; }
+
 .resultado-api {
-    margin-top: 50px;
+    margin-top: 30px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-}
-
-#nomeJogador {
-    color: #4ADE80;
-    font-weight: bold;
-    user-select: none;
-}
-
-#cronometro {
-    color: #FBBF24;
-    font-weight: bold;
-    user-select: none;
-}
-
-#pares {
-    color: #93C5FD;
-    font-weight: bold;
-    user-select: none;
-}
-
-#cartas {
-    display: grid;
-    grid-template-columns: repeat(5, 100px);
-    gap: 20px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
     justify-content: center;
 }
 
 .card {
-    background-color: #1e293b;
-    border: 2px solid #5b12d5;
-    border-radius: 0.75rem;
-    color: white;
-    text-align: center;
-    min-width: 110px;
-    max-width: 150px;
-    margin: 0 auto;
-    position: relative;
+    background-color: transparent;
+    perspective: 1000px;
+    min-height: 170px;
     cursor: pointer;
     user-select: none;
-    perspective: 1000px; cursor: pointer;
+    transition: transform 0.2s ease; 
 }
 
 .card:hover {
-    transform: scale(1.1);
-    transition: transform 0.15s ease-in-out;
+    transform: scale(1.03);
 }
 
-.card img {
-    width: 100px;
-    height: 100px;
-    user-select: none;
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+    border: 2px solid #5b12d5;
+    border-radius: 0.75rem;
 }
 
-.card-virada {
+.card:not(.card-virada) .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-frente, .card-verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.card-frente {
+    background-color: #1e293b;
+    color: white;
+    transform: rotateY(180deg);  user-select: none;
+    width: 100%;
+    height: 100%;
+}
+img {
+    width: 80%;
+    height: 80%;
+}
+.card-verso {
+    background-color: #1e293b;
     background-image: url('https://www.freeiconspng.com/thumbs/pokeball-png/pokeball-pokemon-ball-png-images-4.png');
-    background-size: cover;
+    background-size: 120px;
+    background-repeat: no-repeat;
     background-position: center;
 }
 
-.card-virada img,  
-.card-virada h3 {
-    visibility: hidden;
+.card.card-acertada {
+    pointer-events: none;
 }
 
-
-
-
+.card.card-acertada .card-inner {
+    opacity: 1;
+    border-color: #10B981;
+}
 
 .hidden { display: none !important; }
-.card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; }
-.card.card-virada .card-inner { transform: rotateY(180deg); }
+.badge-tipo { font-weight: bold; text-transform: uppercase; font-size: 14px; }
 
-
-/* Estrutura CSS obrigatória para o flip 3D */
-.card.card-virada .card-inner { transform: rotateY(180deg); }
-.card-frente, .card-verso { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
-.card-frente { transform: rotateY(180deg); }
-.card.card-acertada { pointer-events: none; opacity: 0.8; border-color: var(--emerald-600); }
-
-#iconeTelaFinal img {
-    width: 100px;
-    height: 100px;
+#tempo_final{
+    color: #4ADE80;
+    font-size: 18px;    
+    font-weight: bold;
+    margin-top: 15px;
 }
